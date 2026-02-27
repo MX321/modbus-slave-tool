@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modbus-slave-tool"
+version = "0.1.0"
+description = "Modbus Slave debugging tool for validating Modbus Masters"
+requires-python = ">=3.11"
+dependencies = [
+  "PySide6>=6.10",
+  "pymodbus>=3.12",
+  "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=9.0",
+  "pytest-qt>=4.5",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[project.scripts]
+modbus-slave-tool = "modbus_slave_tool.main:main"
